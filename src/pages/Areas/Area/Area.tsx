@@ -25,6 +25,7 @@ const options = [
   { label: "Postcodes", value: "postcode" },
   { label: "Wards", value: "ward" },
 ];
+const coastlineOptions = [{ label: "Custom", value: "custom" }];
 
 const Area = ({
   name,
@@ -52,7 +53,7 @@ const Area = ({
           label="Datasource"
           inputId={name}
           value={value}
-          options={options}
+          options={name === "coastline" ? coastlineOptions : options}
           onChange={(e) => setValue(e.value)}
           getDispayValue={humanize}
         />
