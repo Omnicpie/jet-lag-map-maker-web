@@ -1,5 +1,9 @@
+import type { Area } from "../../types/Area";
 import type { HidingZone } from "../../types/HidingZone";
 import type { StationResult } from "../../types/StationResult";
+import { humanize } from "../text/text.utils";
+// @ts-expect-error no types.
+import toKml from "geojson-to-kml";
 
 const escapeCsv = (value: string): string => {
   if (/[",\n]/.test(value)) {
@@ -60,6 +64,12 @@ ${placemarks.join("\n")}
   </Document>
 </kml>
 `;
+};
+
+export const areaToKml = (area: Area): string | null => {
+  const features = area.data.features;
+  if (features.length === 0) return null;
+  return toKml(area.data, { documentName: humanize(area.name) });
 };
 
 export const downloadFile = (

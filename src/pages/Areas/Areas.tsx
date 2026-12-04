@@ -53,6 +53,22 @@ const Areas = () => {
     const boundaryType = mapVisible.value;
 
     if (boundaryType === "custom") {
+      console.log(
+        "a",
+        Object.values(
+          // @ts-expect-error monster
+          customAreas?.[mapVisible?.area] || {},
+        ),
+      );
+      const v = Object.values(
+        // @ts-expect-error monster
+        customAreas?.[mapVisible?.area] || {},
+      );
+      // @ts-expect-error not typed yet :)
+      if (v.length === 1 && v[0]?.type === "Feature")
+        return {
+          data: v[0],
+        };
       return {
         data: {
           type: "FeatureCollection",
