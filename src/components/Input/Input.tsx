@@ -18,6 +18,7 @@ type InputProps = {
   type?: HTMLInputTypeAttribute;
   min?: number;
   max?: number;
+  step?: number;
 };
 
 const Input = ({
@@ -33,6 +34,7 @@ const Input = ({
   type = undefined,
   min,
   max,
+  step,
 }: InputProps) => {
   if (wrapped) {
     return (
@@ -50,6 +52,7 @@ const Input = ({
           type={type}
           min={min}
           max={max}
+          step={step}
         />
       </div>
     );
@@ -66,6 +69,9 @@ const Input = ({
         value={value}
         placeholder={placeholder}
         id={label}
+        min={min}
+        max={max}
+        step={step}
       />
     </>
   );

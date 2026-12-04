@@ -15,6 +15,8 @@ type AreaProps = {
   isDrawing?: boolean;
   setDrawing: () => void;
   data?: unknown;
+  lod: number;
+  setLod: (v: number) => void;
 };
 
 const options = [
@@ -35,6 +37,8 @@ const Area = ({
   isDrawing,
   setDrawing,
   data,
+  lod,
+  setLod,
 }: AreaProps) => {
   const features = useMemo(() => {
     if (!data || !isObject(data)) return 0;
@@ -75,7 +79,27 @@ const Area = ({
             <ToggleSwitch checked={isDrawing} handleChange={setDrawing} />
           </div>
         </div>
-      ) : null}
+      ) : (
+        <div className="bottom">
+          <Input
+            value={String(lod)}
+            label="Simplification"
+            type="range"
+            min={0.01}
+            max={2}
+            step={0.01}
+            wrapped
+            onChange={(e) => setLod(Number(e.target.value))}
+          />
+          <Input
+            value={String(lod)}
+            label="LOD"
+            wrapped
+            disabled
+            onChange={() => {}}
+          />
+        </div>
+      )}
     </div>
   );
 };

@@ -25,6 +25,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import type { Area as AreaType } from "../../types/Area";
 import type { Feature } from "geojson";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
+import { simplify } from "@turf/turf";
 
 const boundaryData = {
   country: { data: countries, prop: "CTRY25CD" },
@@ -41,6 +42,9 @@ const Areas = () => {
   const [areas] = useState(AREAS);
   const [areaValues, setAreaValues] = useState(
     AREAS.reduce((o, key) => ({ ...o, [key]: "custom" }), {}),
+  );
+  const [lods, setLods] = useState(
+    AREAS.reduce((o, key) => ({ ...o, [key]: 0 }), {}),
   );
   const [mapVisible, setMapVisible] = useState({});
   const [customAreas, setCustomAreas] = useState({});
@@ -64,9 +68,20 @@ const Areas = () => {
       };
     }
 
-    // @ts-expect-error whatever
-    if (boundaryType) return boundaryData?.[boundaryType as string];
-  }, [customAreas, mapVisible]);
+    if (boundaryType) {
+      // @ts-expect-error whatever
+      const d = boundaryData?.[boundaryType as string];
+      // @ts-expect-error whatever
+      const lod = lods?.[mapVisible?.area];
+
+      if (lod)
+        return {
+          ...d,
+          data: simplify(d.data, { tolerance: lod, highQuality: true }),
+        };
+      return d;
+    }
+  }, [customAreas, mapVisible, lods]);
 
   const progressPhase = () => {
     const toArea: AreaType[] = Object.entries(areaValues).map((area) => {
@@ -151,6 +166,10 @@ const Areas = () => {
     ) as Feature[];
   }, [customAreas, drawing]);
 
+  const setLod = (a: string, x: number) => {
+    setLods({ ...areaValues, [a]: x });
+  };
+
   return (
     <div className="areas-page">
       <div className="header">
@@ -184,6 +203,9 @@ const Areas = () => {
               visible={mapVisible.area === area}
               setVisible={(v) => setVisible(area, v)}
               isDrawing={drawing === area}
+              // @ts-expect-error Ill deal with you later
+              lod={lods?.[area]}
+              setLod={(v) => setLod(area, v)}
               // @ts-expect-error Ill deal with you later
               data={customAreas?.[area]}
               setDrawing={() => setDrawing(drawing === area ? null : area)}
