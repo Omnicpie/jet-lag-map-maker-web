@@ -74,9 +74,11 @@ export const areaToKml = (area: Area): string | null => {
 
 export const downloadFile = (
   filename: string,
-  content: string,
+  content: string | null,
   mimeType: string,
 ): void => {
+  if (!content) return;
+
   const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
   const anchor = document.createElement("a");
   anchor.href = url;

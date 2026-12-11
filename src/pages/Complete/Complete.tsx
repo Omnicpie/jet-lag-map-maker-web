@@ -78,20 +78,22 @@ const Complete = () => {
             <th>Actions</th>
           </thead>
           <tbody>
-            {files.map((file) => (
-              <tr key={file.name}>
-                <td>{file.name}</td>
-                <td>{formatFileSize(new Blob([file.content]).size)}</td>
-                <td>
-                  <Button
-                    label="Download"
-                    onClick={() =>
-                      downloadFile(file.name, file.content, file.mimeType)
-                    }
-                  />
-                </td>
-              </tr>
-            ))}
+            {files.map((file) =>
+              file?.content ? (
+                <tr key={file.name}>
+                  <td>{file.name}</td>
+                  <td>{formatFileSize(new Blob([file.content]).size)}</td>
+                  <td>
+                    <Button
+                      label="Download"
+                      onClick={() =>
+                        downloadFile(file.name, file.content, file.mimeType)
+                      }
+                    />
+                  </td>
+                </tr>
+              ) : null,
+            )}
           </tbody>
         </table>
         <div className="map-controls">
