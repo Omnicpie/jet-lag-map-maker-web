@@ -11,17 +11,19 @@ import "./Complete.css";
 import useMediaQuery from "../../hooks/useMediaQuery/useMediaQuery";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMap, faTable } from "@fortawesome/free-solid-svg-icons";
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import type { StationResult } from "../../types/StationResult";
 import ToggleSwitch from "../../components/ToggleSwitch/ToggleSwitch";
 import Button from "../../components/Button/Button";
 import useResults from "../../hooks/useResults/useResults";
 import {
+  areaToKml,
   downloadFile,
   formatFileSize,
   hidingZonesToKml,
   stationsToCsv,
 } from "../../utils/export/export.utils";
+import AreaContext from "../../contexts/AreaContext/AreaContext";
 
 const Complete = () => {
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -29,6 +31,7 @@ const Complete = () => {
   const [showStations, setShowStations] = useState(true);
   const [showHidingZones, setShowHidingZones] = useState(true);
   const { calculatedStations: stations, hidingZones } = useResults();
+  const { areas } = useContext(AreaContext);
   const [popupInfo, setPopupInfo] = useState<StationResult | undefined>();
 
   const mapZoneColour =
@@ -39,6 +42,13 @@ const Complete = () => {
   const files = useMemo(() => {
     const csv = stationsToCsv(stations);
     const kml = hidingZonesToKml(hidingZones);
+    const areasKml = areas
+      .map((area) => ({
+        name: `${area.name}.kml`,
+        content: areaToKml(area),
+        mimeType: "application/vnd.google-earth.kml+xml",
+      }))
+      .filter((a) => a.content);
     return [
       { name: "stations.csv", content: csv, mimeType: "text/csv" },
       {
@@ -46,8 +56,9 @@ const Complete = () => {
         content: kml,
         mimeType: "application/vnd.google-earth.kml+xml",
       },
+      ...areasKml,
     ];
-  }, [stations, hidingZones]);
+  }, [stations, hidingZones, areas]);
 
   return (
     <div className="complete-page">
@@ -67,20 +78,22 @@ const Complete = () => {
             <th>Actions</th>
           </thead>
           <tbody>
-            {files.map((file) => (
-              <tr key={file.name}>
-                <td>{file.name}</td>
-                <td>{formatFileSize(new Blob([file.content]).size)}</td>
-                <td>
-                  <Button
-                    label="Download"
-                    onClick={() =>
-                      downloadFile(file.name, file.content, file.mimeType)
-                    }
-                  />
-                </td>
-              </tr>
-            ))}
+            {files.map((file) =>
+              file?.content ? (
+                <tr key={file.name}>
+                  <td>{file.name}</td>
+                  <td>{formatFileSize(new Blob([file.content]).size)}</td>
+                  <td>
+                    <Button
+                      label="Download"
+                      onClick={() =>
+                        downloadFile(file.name, file.content, file.mimeType)
+                      }
+                    />
+                  </td>
+                </tr>
+              ) : null,
+            )}
           </tbody>
         </table>
         <div className="map-controls">
@@ -114,8 +127,8 @@ const Complete = () => {
           style={{ width: "100%", height: "100%" }}
           mapStyle={
             prefersDark
-              ? "https://api.maptiler.com/maps/019de073-e401-7694-8732-d9d20ce78f0a/style.json?key=2RhQVIA8FeGd1TvSEaKb"
-              : "https://api.maptiler.com/maps/019de07c-2b05-745a-ae4a-166bc93e3359/style.json?key=2RhQVIA8FeGd1TvSEaKb"
+              ? import.meta.env.VITE_MAP_URL_DARK
+              : import.meta.env.VITE_MAP_URL_LIGHT
           }
         >
           <FullscreenControl position="top-right" />
