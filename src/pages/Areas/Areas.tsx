@@ -84,14 +84,11 @@ const Areas = () => {
       };
     }
 
-    console.log("lods", lods);
-
     if (boundaryType) {
       // @ts-expect-error whatever
       const d = boundaryData?.[boundaryType as string];
       // @ts-expect-error whatever
       const lod = lods?.[mapVisible?.area];
-      console.log("lod", lod);
 
       if (lod)
         return {
@@ -106,6 +103,8 @@ const Areas = () => {
     const toArea: AreaType[] = Object.entries(areaValues).map((area) => {
       const [key, v] = area;
       const value = v as string;
+      // @ts-expect-error monster
+      const lod = lods?.[key];
 
       return {
         name: key,
@@ -120,7 +119,10 @@ const Areas = () => {
                 ),
               }
             : // @ts-expect-error get over it
-              boundaryData?.[value]?.data,
+              simplify(boundaryData?.[value]?.data, {
+                fraction: lod,
+                mutate: false,
+              }),
       } as AreaType;
     });
 
