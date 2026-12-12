@@ -84,20 +84,23 @@ const Area = ({
         <div className="bottom">
           <Input
             value={String(lod)}
-            label="Simplification"
+            label="Simplification (Slider)"
             type="range"
-            min={0.01}
-            max={2}
-            step={0.01}
+            min={0}
+            max={1}
+            step={0.001}
             wrapped
             onChange={(e) => setLod(Number(e.target.value))}
           />
           <Input
-            value={String(lod)}
-            label="LOD"
+            value={Number(lod * 100).toFixed(2)}
+            label="Simplification (%)"
+            type="number"
+            min={0}
+            max={100}
+            step={0.01}
             wrapped
-            disabled
-            onChange={() => {}}
+            onChange={(e) => setLod(Number(e.target.value) / 100)}
           />
         </div>
       )}

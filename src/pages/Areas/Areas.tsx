@@ -25,7 +25,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import type { Area as AreaType } from "../../types/Area";
 import type { Feature } from "geojson";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
-import { simplify } from "@turf/turf";
+import simplify from "simplify-geojson-visvalingam";
 
 const boundaryData = {
   country: { data: countries, prop: "CTRY25CD" },
@@ -84,16 +84,19 @@ const Areas = () => {
       };
     }
 
+    console.log("lods", lods);
+
     if (boundaryType) {
       // @ts-expect-error whatever
       const d = boundaryData?.[boundaryType as string];
       // @ts-expect-error whatever
       const lod = lods?.[mapVisible?.area];
+      console.log("lod", lod);
 
       if (lod)
         return {
           ...d,
-          data: simplify(d.data, { tolerance: lod, highQuality: true }),
+          data: simplify(d.data, { fraction: lod, mutate: false }),
         };
       return d;
     }
@@ -183,7 +186,7 @@ const Areas = () => {
   }, [customAreas, drawing]);
 
   const setLod = (a: string, x: number) => {
-    setLods({ ...areaValues, [a]: x });
+    setLods({ ...lods, [a]: x });
   };
 
   return (
