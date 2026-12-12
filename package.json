@@ -31,6 +31,7 @@
     "react-dom": "19.2.7",
     "react-map-gl": "8.1.3",
     "react-router": "^8.1.0",
+    "simplify-geojson-visvalingam": "^1.3.10",
     "uk-railway-stations": "1.10.0"
   },
   "devDependencies": {
