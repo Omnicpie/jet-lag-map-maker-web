@@ -1,7 +1,18 @@
-// @ts-nocheck
 import { Layer, Source } from "@vis.gl/react-maplibre";
+import type {
+  FeatureCollection,
+  GeoJsonProperties,
+  LineString,
+  Polygon,
+} from "geojson";
 
-const AreaDisplay = ({ data, fillColor = "#3388ff" }) => {
+const AreaDisplay = ({
+  data,
+  fillColor = "#3388ff",
+}: {
+  data: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
+  fillColor?: string;
+}) => {
   return (
     <Source id="area-source" type="geojson" data={data}>
       <Layer
@@ -11,6 +22,7 @@ const AreaDisplay = ({ data, fillColor = "#3388ff" }) => {
           "fill-color": fillColor,
           "fill-opacity": 0.3,
         }}
+        filter={["==", "geometry-type", "polygon"]}
       />
       <Layer
         id="area-outline"
