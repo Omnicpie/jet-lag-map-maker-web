@@ -22,7 +22,18 @@ type AreaProps = {
 const options = [
   { label: "Custom", value: "custom" },
   { label: "Countries", value: "country" },
-  { label: "Counties", value: "county" },
+  {
+    label: "Counties and Unitary Districts",
+    value: "county_unitary_districts",
+  },
+  {
+    label: "Ceremonial Counties",
+    value: "ceremonial_counties",
+  },
+  {
+    label: "Historic Counties",
+    value: "historic_counties",
+  },
   { label: "Boroughs", value: "borough" },
   { label: "Postcodes", value: "postcode" },
   { label: "Wards", value: "ward" },
@@ -54,7 +65,7 @@ const Area = ({
       </div>
       <div className="bottom">
         <Dropdown
-          label="Datasource"
+          label="Source"
           inputId={name}
           value={value}
           options={name === "coastline" ? coastlineOptions : options}

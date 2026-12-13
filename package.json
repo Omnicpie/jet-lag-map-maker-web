@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build --mode production",
+    "build": "NODE_OPTIONS='--max-old-space-size=10240' tsc -b && vite build --mode production",
     "deploy:test": "pnpm build && gh-pages -b test -d dist",
     "lint": "eslint .",
     "preview": "vite preview",
