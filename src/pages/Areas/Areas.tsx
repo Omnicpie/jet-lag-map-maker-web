@@ -11,6 +11,8 @@ import countries from "../../data/countries.json";
 import counties from "../../data/counties.json";
 import districts from "../../data/districts.json";
 import postcodes from "../../data/postcodes.json";
+import cerecounties from "../../data/ceremonial-counties.json";
+import hiscounties from "../../data/historic-counties.json";
 import wards from "../../data/wards.json";
 import AreaDisplay from "../../components/AreaDisplay/AreaDisplay";
 import DrawControl from "../../components/DrawControl/DrawControl";
@@ -29,7 +31,9 @@ import simplify from "simplify-geojson-visvalingam";
 
 const boundaryData = {
   country: { data: countries, prop: "CTRY25CD" },
-  county: { data: counties, prop: "CTYUA25CD" },
+  county_unitary_districts: { data: counties, prop: "CTYUA25CD" },
+  ceremonial_counties: { data: cerecounties, prop: "county" },
+  historic_counties: { data: hiscounties, prop: "" },
   borough: { data: districts, prop: "LAD26CD" },
   postcode: { data: postcodes, prop: "code" },
   ward: { data: wards, prop: "WD26CD" },
