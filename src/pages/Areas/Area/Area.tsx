@@ -65,7 +65,7 @@ const Area = ({
       </div>
       <div className="bottom">
         <Dropdown
-          label="Datasource"
+          label="Source"
           inputId={name}
           value={value}
           options={name === "coastline" ? coastlineOptions : options}
