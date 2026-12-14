@@ -122,11 +122,13 @@ const Areas = () => {
                   customAreas?.[key] || {},
                 ),
               }
-            : // @ts-expect-error get over it
-              simplify(boundaryData?.[value]?.data, {
-                fraction: lod,
-                mutate: false,
-              }),
+            : lod
+              ? // @ts-expect-error get over it
+                simplify(boundaryData?.[value]?.data, {
+                  fraction: lod,
+                  mutate: false,
+                }) // @ts-expect-error get over it
+              : boundaryData?.[value]?.data,
       } as AreaType;
     });
 
