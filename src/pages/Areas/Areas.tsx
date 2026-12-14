@@ -195,10 +195,15 @@ const Areas = () => {
     setLods({ ...lods, [a]: x });
   };
 
+  const goBack = () => {
+    navigate(-1);
+  };
+
   return (
     <div className="areas-page">
       <div className="header">
         <div className="left-side">
+          <Button label="Go Back" onClick={goBack} />
           <h2>Define Areas (optional)</h2>
         </div>
         <div className="mobile-menu" onClick={() => setMapOpen((p) => !p)}>

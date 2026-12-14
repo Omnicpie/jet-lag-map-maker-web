@@ -24,6 +24,7 @@ import {
   stationsToCsv,
 } from "../../utils/export/export.utils";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
+import { useNavigate } from "react-router";
 
 const Complete = () => {
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -31,6 +32,7 @@ const Complete = () => {
   const [showStations, setShowStations] = useState(true);
   const [showHidingZones, setShowHidingZones] = useState(true);
   const { calculatedStations: stations, hidingZones } = useResults();
+  const navigate = useNavigate();
   const { areas } = useContext(AreaContext);
   const [popupInfo, setPopupInfo] = useState<StationResult | undefined>();
 
@@ -70,6 +72,11 @@ const Complete = () => {
         />
       </div>
       <div className={`left-side${!mapOpen ? " open" : ""}`}>
+        <Button
+          label="Go Back"
+          onClick={() => navigate(-1)}
+          className="back-button"
+        />
         <h2>Files ({files.length})</h2>
         <table>
           <thead>
