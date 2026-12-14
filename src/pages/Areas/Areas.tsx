@@ -122,11 +122,13 @@ const Areas = () => {
                   customAreas?.[key] || {},
                 ),
               }
-            : // @ts-expect-error get over it
-              simplify(boundaryData?.[value]?.data, {
-                fraction: lod,
-                mutate: false,
-              }),
+            : lod
+              ? // @ts-expect-error get over it
+                simplify(boundaryData?.[value]?.data, {
+                  fraction: lod,
+                  mutate: false,
+                }) // @ts-expect-error get over it
+              : boundaryData?.[value]?.data,
       } as AreaType;
     });
 
@@ -236,8 +238,10 @@ const Areas = () => {
               // @ts-expect-error Ill deal with you later
               lod={lods?.[area]}
               setLod={(v) => setLod(area, v)}
-              // @ts-expect-error Ill deal with you later
-              data={customAreas?.[area]}
+              data={
+                // @ts-expect-error Ill deal with you later
+                customAreas?.[area] || boundaryData?.[areaValues?.[area]]?.data
+              }
               setDrawing={() => setDrawing(drawing === area ? null : area)}
             />
           ))}

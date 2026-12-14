@@ -5,6 +5,14 @@ import ToggleSwitch from "../../../components/ToggleSwitch/ToggleSwitch";
 import { humanize } from "../../../utils/text/text.utils";
 import "./Area.css";
 import { isObject } from "@turf/helpers";
+import SourceInfo from "./SourceInfo/SourceInfo";
+import type { BoundaryType } from "../../../types/BoundaryType";
+import type {
+  FeatureCollection,
+  GeoJsonProperties,
+  LineString,
+  Polygon,
+} from "geojson";
 
 type AreaProps = {
   name: string;
@@ -14,7 +22,7 @@ type AreaProps = {
   setVisible: (v: boolean) => void;
   isDrawing?: boolean;
   setDrawing: () => void;
-  data?: unknown;
+  data?: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
   lod: number;
   setLod: (v: number) => void;
 };
@@ -61,7 +69,12 @@ const Area = ({
   return (
     <div className="area">
       <div className="top">
-        <h2>{humanize(name)}</h2>
+        <h2>{humanize(name)}</h2>{" "}
+        <SourceInfo
+          value={value as BoundaryType | "custom"}
+          data={data}
+          lod={lod}
+        />
       </div>
       <div className="bottom">
         <Dropdown
