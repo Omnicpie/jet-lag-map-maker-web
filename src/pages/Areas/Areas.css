@@ -32,6 +32,10 @@
 
     .left-side {
       text-align: left;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      justify-items: center;
 
       span {
         font-size: 9pt;
