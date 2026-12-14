@@ -59,8 +59,8 @@ const Settings = () => {
           ] || ""
         }
         options={[
-          { label: "NPM Package", value: "npm" },
-          { label: "Google", value: "google" },
+          { label: "NPM Package (train stations only)", value: "npm" },
+          { label: "Google (requires API key)", value: "google" },
           { label: "Nominatim", value: "nominatim" },
         ]}
       />
