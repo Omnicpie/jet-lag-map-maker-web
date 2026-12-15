@@ -25,6 +25,7 @@ import {
 } from "../../utils/export/export.utils";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
 import { useNavigate } from "react-router";
+import Overview from "../../components/Overview/Overview";
 
 const Complete = () => {
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -77,6 +78,7 @@ const Complete = () => {
           onClick={() => navigate(-1)}
           className="back-button"
         />
+        <Overview />
         <h2>Files ({files.length})</h2>
         <table>
           <thead>
