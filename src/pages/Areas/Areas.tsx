@@ -62,13 +62,6 @@ const Areas = () => {
     const boundaryType = mapVisible.value;
 
     if (boundaryType === "custom") {
-      console.log(
-        "a",
-        Object.values(
-          // @ts-expect-error monster
-          customAreas?.[mapVisible?.area] || {},
-        ),
-      );
       const v = Object.values(
         // @ts-expect-error monster
         customAreas?.[mapVisible?.area] || {},
