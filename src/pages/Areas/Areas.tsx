@@ -28,6 +28,7 @@ import type { Area as AreaType } from "../../types/Area";
 import type { Feature } from "geojson";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
 import simplify from "simplify-geojson-visvalingam";
+import Overview from "../../components/Overview/Overview";
 
 const boundaryData = {
   country: { data: countries, prop: "CTRY25CD" },
@@ -207,6 +208,7 @@ const Areas = () => {
         <div className="left-side">
           <Button label="Go Back" onClick={goBack} />
           <h2>Define Areas (optional)</h2>
+          <Overview />
         </div>
         <div className="mobile-menu" onClick={() => setMapOpen((p) => !p)}>
           <FontAwesomeIcon

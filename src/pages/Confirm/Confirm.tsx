@@ -23,6 +23,7 @@ import Map, {
 } from "@vis.gl/react-maplibre";
 import { useNavigate } from "react-router";
 import Input from "../../components/Input/Input";
+import Overview from "../../components/Overview/Overview";
 
 const Confirm = () => {
   const [open, setOpen] = useState<StationResult | undefined>();
@@ -87,6 +88,7 @@ const Confirm = () => {
             {calculatedStations.length}/
             {calculatedStations.length + failedStations.length} Stations encoded
           </span>
+          <Overview />
         </div>
         <div className="mobile-menu" onClick={() => setMapOpen((p) => !p)}>
           <FontAwesomeIcon

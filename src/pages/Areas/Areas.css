@@ -40,6 +40,11 @@
       span {
         font-size: 9pt;
       }
+
+      h2 {
+        align-self: center;
+        margin: 0;
+      }
     }
   }
 
