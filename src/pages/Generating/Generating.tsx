@@ -10,6 +10,7 @@ import { useNavigate } from "react-router";
 import { findStation } from "../../utils/lookup/lookup.utils";
 import useSettings from "../../hooks/useSettings/useSettings";
 import { commaSeparatedStringToArray } from "../../utils/parse/parse.utils";
+import { rateLimit } from "../../utils/rateLimit/rateLimit";
 
 type GeneratingProps = {
   roverLink: string;
@@ -53,6 +54,7 @@ const Generating = ({ roverLink, setRoverLink }: GeneratingProps) => {
       const stns = commaSeparatedStringToArray(roverLink);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStations(stns);
+      setLoading(false);
       return;
     }
 
@@ -88,23 +90,36 @@ const Generating = ({ roverLink, setRoverLink }: GeneratingProps) => {
     }
   }, [stations, calculatedStations, progressPhase, failedStations]);
 
+  const nominatimLimiter = useMemo(() => rateLimit(2000), []);
+
   useEffect(() => {
     if (!currentStation) return;
 
     const find = async () => {
-      const matchedStation = await findStation(currentStation, {
-        provider: lookupTool,
-        apiKey,
-      });
-      if (!matchedStation) {
+      try {
+        const matchedStation = await findStation(currentStation, {
+          provider: lookupTool,
+          apiKey,
+        });
+
+        if (!matchedStation) {
+          setFailedStations([...failedStations, currentStation]);
+        } else {
+          setCalculatedStations([...calculatedStations, matchedStation]);
+        }
+      } catch (e) {
+        console.error(e);
         setFailedStations([...failedStations, currentStation]);
-      } else {
-        setCalculatedStations([...calculatedStations, matchedStation]);
       }
+
       setLookupIndex((prev) => prev + 1);
     };
 
-    find();
+    if (lookupTool === "nominatim") {
+      nominatimLimiter(find);
+    } else {
+      find();
+    }
   }, [
     currentStation,
     failedStations,
@@ -113,6 +128,7 @@ const Generating = ({ roverLink, setRoverLink }: GeneratingProps) => {
     setFailedStations,
     lookupTool,
     apiKey,
+    nominatimLimiter,
   ]);
 
   const loadingStatus = useMemo(() => {

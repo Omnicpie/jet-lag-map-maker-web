@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useMemo,
   useState,
   type ChangeEvent,
   type Dispatch,
@@ -26,6 +27,7 @@ import {
   findStations,
 } from "../../../utils/lookup/lookup.utils";
 import useSettings from "../../../hooks/useSettings/useSettings";
+import { rateLimit } from "../../../utils/rateLimit/rateLimit";
 
 type StationFormProps = {
   stationName: string;
@@ -78,6 +80,8 @@ const StationForm = ({
     setTimeout(() => setSuggestionsShow(false), 200);
   };
 
+  const nominatimLimiter = useMemo(() => rateLimit(2000), []);
+
   useEffect(() => {
     if (!stationInput) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -95,8 +99,12 @@ const StationForm = ({
       setSuggestions(shrunk);
     };
 
-    void load();
-  }, [stationInput, apiKey, lookupTool]);
+    if (lookupTool === "nominatim") {
+      nominatimLimiter(load);
+    } else {
+      load();
+    }
+  }, [stationInput, apiKey, lookupTool, nominatimLimiter]);
 
   useEffect(() => {
     if (!mapPoint) return;
@@ -120,8 +128,12 @@ const StationForm = ({
       setStationInput(stn?.stationName);
     };
 
-    void lookup();
-  }, [mapPoint, stationName, lookupTool, apiKey]);
+    if (lookupTool === "nominatim") {
+      nominatimLimiter(lookup);
+    } else {
+      lookup();
+    }
+  }, [mapPoint, stationName, lookupTool, apiKey, nominatimLimiter]);
 
   const isStationResult = (
     maybe: StationResult | LngLat,
