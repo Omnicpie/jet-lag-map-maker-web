@@ -1,0 +1,26 @@
+[popover] {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-inline;
+  margin: initial;
+  margin-top: 8px;
+  max-width: 20em;
+}
+
+.overview {
+  margin-left: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  svg {
+    margin-right: 4px;
+  }
+}
+
+#overview {
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+
+  td {
+    text-align: center;
+  }
+}
