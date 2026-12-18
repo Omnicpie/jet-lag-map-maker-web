@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import Button from "../../components/Button/Button";
-import Input from "../../components/Input/Input";
 import "./New.css";
 import useSettings from "../../hooks/useSettings/useSettings";
 import useResults from "../../hooks/useResults/useResults";
