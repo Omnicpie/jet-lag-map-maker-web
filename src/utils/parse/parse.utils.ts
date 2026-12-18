@@ -1,3 +1,5 @@
+import type { FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
+
 export function csvToJsonRegex(csvString: string) {
   const rows = csvString.split("\n");
 
@@ -33,6 +35,10 @@ export const safeParse = (str?: string | null) => {
     console.log("Could not parse JSON:", e);
     return { error: str };
   }
+};
+
+export const stringToGeojson = (str: string) => {
+  return safeParse(str) as FeatureCollection<Geometry, GeoJsonProperties>;
 };
 
 export const commaSeparatedStringToArray = (str: string) =>

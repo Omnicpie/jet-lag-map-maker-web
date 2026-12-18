@@ -7,13 +7,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTable, faMap } from "@fortawesome/free-solid-svg-icons";
 import { AREAS } from "../../utils/constants/constants";
 import Area from "./Area/Area";
-import countries from "../../data/countries.json";
-import counties from "../../data/counties.json";
-import districts from "../../data/districts.json";
-import postcodes from "../../data/postcodes.json";
-import cerecounties from "../../data/ceremonial-counties.json";
-import hiscounties from "../../data/historic-counties.json";
-import wards from "../../data/wards.json";
+import countries from "../../data/countries.geojson?raw";
+import counties from "../../data/counties.geojson?raw";
+import districts from "../../data/districts.geojson?raw";
+import postcodes from "../../data/postcodes.geojson?raw";
+import cerecounties from "../../data/ceremonial-counties.geojson?raw";
+import hiscounties from "../../data/historic-counties.geojson?raw";
+import wards from "../../data/wards.geojson?raw";
 import AreaDisplay from "../../components/AreaDisplay/AreaDisplay";
 import DrawControl from "../../components/DrawControl/DrawControl";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
@@ -24,20 +24,34 @@ import Map, {
 } from "@vis.gl/react-maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "mapbox-gl/dist/mapbox-gl.css";
-import type { Area as AreaType } from "../../types/Area";
+import type {
+  Area as AreaType,
+  AreaValue,
+  BoundaryData,
+  CustomArea,
+  LodValue,
+  MapVisable,
+} from "../../types/Area";
 import type { Feature } from "geojson";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
 import simplify from "simplify-geojson-visvalingam";
 import Overview from "../../components/Overview/Overview";
+import { stringToGeojson } from "../../utils/parse/parse.utils";
 
-const boundaryData = {
-  country: { data: countries, prop: "CTRY25CD" },
-  county_unitary_districts: { data: counties, prop: "CTYUA25CD" },
-  ceremonial_counties: { data: cerecounties, prop: "county" },
-  historic_counties: { data: hiscounties, prop: "" },
-  borough: { data: districts, prop: "LAD26CD" },
-  postcode: { data: postcodes, prop: "code" },
-  ward: { data: wards, prop: "WD26CD" },
+const boundaryData: BoundaryData = {
+  country: {
+    data: stringToGeojson(countries),
+    prop: "CTRY25CD",
+  },
+  county_unitary_districts: {
+    data: stringToGeojson(counties),
+    prop: "CTYUA25CD",
+  },
+  ceremonial_counties: { data: stringToGeojson(cerecounties), prop: "county" },
+  historic_counties: { data: stringToGeojson(hiscounties), prop: "" },
+  borough: { data: stringToGeojson(districts), prop: "LAD26CD" },
+  postcode: { data: stringToGeojson(postcodes), prop: "code" },
+  ward: { data: stringToGeojson(wards), prop: "WD26CD" },
 };
 
 const Areas = () => {
@@ -46,27 +60,25 @@ const Areas = () => {
   const navigate = useNavigate();
   const [areas] = useState(AREAS);
   const [areaValues, setAreaValues] = useState(
-    AREAS.reduce((o, key) => ({ ...o, [key]: "custom" }), {}),
+    AREAS.reduce((o, key) => ({ ...o, [key]: "custom" }), {}) as AreaValue,
   );
   const [lods, setLods] = useState(
-    AREAS.reduce((o, key) => ({ ...o, [key]: 0 }), {}),
+    AREAS.reduce((o, key) => ({ ...o, [key]: 0 }), {}) as LodValue,
   );
-  const [mapVisible, setMapVisible] = useState({});
-  const [customAreas, setCustomAreas] = useState({});
+  const [mapVisible, setMapVisible] = useState<MapVisable>({
+    area: "",
+    value: "",
+  });
+  const [customAreas, setCustomAreas] = useState<CustomArea>({});
   const [drawing, setDrawing] = useState<string | null>(null);
   const { setAreas } = useContext(AreaContext);
 
   // TODO: Clean this up
   const data = useMemo(() => {
-    // @ts-expect-error whatever
     const boundaryType = mapVisible.value;
 
     if (boundaryType === "custom") {
-      const v = Object.values(
-        // @ts-expect-error monster
-        customAreas?.[mapVisible?.area] || {},
-      );
-      // @ts-expect-error not typed yet :)
+      const v = Object.values(customAreas[mapVisible?.area] || {});
       if (v.length === 1 && v[0]?.type === "Feature")
         return {
           data: v[0],
@@ -74,19 +86,15 @@ const Areas = () => {
       return {
         data: {
           type: "FeatureCollection",
-          features: Object.values(
-            // @ts-expect-error monster
-            customAreas?.[mapVisible?.area] || {},
-          ),
+          features: Object.values(customAreas[mapVisible?.area] || {}),
         },
       };
     }
 
     if (boundaryType) {
-      // @ts-expect-error whatever
-      const d = boundaryData?.[boundaryType as string];
-      // @ts-expect-error whatever
-      const lod = lods?.[mapVisible?.area];
+      const d = boundaryData[boundaryType];
+
+      const lod = lods[mapVisible?.area];
 
       if (lod)
         return {
@@ -101,8 +109,7 @@ const Areas = () => {
     const toArea: AreaType[] = Object.entries(areaValues).map((area) => {
       const [key, v] = area;
       const value = v as string;
-      // @ts-expect-error monster
-      const lod = lods?.[key];
+      const lod = lods[key];
 
       return {
         name: key,
@@ -111,18 +118,14 @@ const Areas = () => {
           value === "custom"
             ? {
                 type: "FeatureCollection",
-                features: Object.values(
-                  // @ts-expect-error monster
-                  customAreas?.[key] || {},
-                ),
+                features: Object.values(customAreas?.[key] || {}),
               }
             : lod
-              ? // @ts-expect-error get over it
-                simplify(boundaryData?.[value]?.data, {
+              ? simplify(boundaryData[value].data, {
                   fraction: lod,
                   mutate: false,
-                }) // @ts-expect-error get over it
-              : boundaryData?.[value]?.data,
+                })
+              : boundaryData[value].data,
       } as AreaType;
     });
 
@@ -131,7 +134,6 @@ const Areas = () => {
   };
 
   const updateValue = (a: string, x: string) => {
-    // @ts-expect-error whatever
     if (mapVisible?.area === a) {
       setMapVisible({ area: a, value: x });
     }
@@ -139,9 +141,8 @@ const Areas = () => {
   };
 
   const setVisible = (area: string, v: boolean) => {
-    // @ts-expect-error whatever
     if (v) setMapVisible({ area, value: areaValues?.[area] });
-    else setMapVisible({});
+    else setMapVisible({ area: "", value: "" });
   };
 
   const onUpdate = useCallback(
@@ -149,10 +150,10 @@ const Areas = () => {
     (e) => {
       if (!drawing) return;
       setCustomAreas((currAreas) => {
-        // @ts-expect-error TODO: FIX
         const currFeatures = currAreas?.[drawing];
         const newFeatures = { ...currFeatures };
         for (const f of e.features) {
+          // @ts-expect-error TODO: FIX
           newFeatures[f.id] = f;
         }
         return { ...currAreas, [drawing]: newFeatures };
@@ -166,10 +167,10 @@ const Areas = () => {
     (e) => {
       if (!drawing) return;
       setCustomAreas((currAreas) => {
-        // @ts-expect-error TODO: FIX
         const currFeatures = currAreas?.[drawing];
         const newFeatures = { ...currFeatures };
         for (const f of e.features) {
+          // @ts-expect-error TODO: FIX
           delete newFeatures[f.id];
         }
         return { ...currAreas, [drawing]: newFeatures };
@@ -181,10 +182,7 @@ const Areas = () => {
   const drawingFeatures = useMemo(() => {
     if (!drawing) return [];
 
-    return Object.values(
-      // @ts-expect-error types yo
-      customAreas?.[drawing] ?? {},
-    ) as Feature[];
+    return Object.values(customAreas?.[drawing] ?? {}) as Feature[];
   }, [customAreas, drawing]);
 
   const setLod = (a: string, x: number) => {
@@ -223,20 +221,14 @@ const Areas = () => {
             <Area
               key={area}
               name={area}
-              // @ts-expect-error Ill deal with you later
-              value={areaValues?.[area]}
+              value={areaValues[area]}
               setValue={(x: string) => updateValue(area, x)}
-              // @ts-expect-error Ill deal with you later
               visible={mapVisible.area === area}
               setVisible={(v) => setVisible(area, v)}
               isDrawing={drawing === area}
-              // @ts-expect-error Ill deal with you later
-              lod={lods?.[area]}
+              lod={lods[area]}
               setLod={(v) => setLod(area, v)}
-              data={
-                // @ts-expect-error Ill deal with you later
-                customAreas?.[area] || boundaryData?.[areaValues?.[area]]?.data
-              }
+              data={customAreas[area] || boundaryData[areaValues[area]].data}
               setDrawing={() => setDrawing(drawing === area ? null : area)}
             />
           ))}

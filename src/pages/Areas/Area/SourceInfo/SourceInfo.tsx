@@ -24,7 +24,6 @@ type SourceInfoProps = {
 
 const SourceInfo = ({ value, data, lod }: SourceInfoProps) => {
   const fileSize = useMemo(() => {
-    console.log(value, data, lod);
     if (!data) return 0;
 
     const area = {
