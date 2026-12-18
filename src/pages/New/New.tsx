@@ -6,6 +6,7 @@ import useSettings from "../../hooks/useSettings/useSettings";
 import useResults from "../../hooks/useResults/useResults";
 import { useNavigate } from "react-router";
 import { commaSeparatedStringToArray } from "../../utils/parse/parse.utils";
+import Textarea from "../../components/Textarea/Textarea";
 
 type NewProps = {
   setRoverLink: React.Dispatch<React.SetStateAction<string>>;
@@ -23,7 +24,7 @@ const New = ({ setRoverLink }: NewProps) => {
   };
 
   const handleInputChange = (
-    e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+    e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>,
   ) => {
     setValue(e.target.value);
   };
@@ -67,7 +68,7 @@ const New = ({ setRoverLink }: NewProps) => {
           Using <b>{lookupTool}</b> for lookup
         </span>
       </div>
-      <Input
+      <Textarea
         placeholder="Enter RailRover Link or Comma Separated Values"
         value={value}
         onChange={handleInputChange}
