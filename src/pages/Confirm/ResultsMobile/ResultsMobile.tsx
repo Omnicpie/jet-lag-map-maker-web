@@ -54,8 +54,7 @@ const ResultsMobile = ({
       {open
         ? createPortal(
             <ModalContent station={open} setOpen={setOpen} />,
-            //@ts-expect-error portal root could in theory be null, but never will be
-            document.getElementById("portal-root"),
+            document.getElementById("portal-root")!,
           )
         : null}
     </>

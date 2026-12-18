@@ -11,20 +11,19 @@ import type {
   FeatureCollection,
   GeoJsonObject,
   GeoJsonProperties,
-  LineString,
-  Polygon,
+  Geometry,
 } from "geojson";
 import "./SourceInfo.css";
 
 type SourceInfoProps = {
   value: BoundaryType | "custom";
-  data?: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
+  data?: FeatureCollection<Geometry, GeoJsonProperties>;
   lod: number;
 };
 
 const SourceInfo = ({ value, data, lod }: SourceInfoProps) => {
   const fileSize = useMemo(() => {
-    if (!data) return 0;
+    if (!data || value === "custom") return 0;
 
     const area = {
       name: "temp",
@@ -33,7 +32,7 @@ const SourceInfo = ({ value, data, lod }: SourceInfoProps) => {
         ? (simplify(data as GeoJsonObject, {
             fraction: lod,
             mutate: false,
-          }) as FeatureCollection<Polygon | LineString, GeoJsonProperties>)
+          }) as FeatureCollection<Geometry, GeoJsonProperties>)
         : data,
     };
 

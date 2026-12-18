@@ -1,16 +1,15 @@
 import type { BoundaryType } from "./BoundaryType";
 import type {
-  Polygon,
   GeoJsonProperties,
   FeatureCollection,
-  LineString,
   Geometry,
+  Feature,
 } from "geojson";
 
 export type Area = {
   name: string;
   value: BoundaryType | "custom";
-  data: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
+  data: FeatureCollection<Geometry, GeoJsonProperties>;
 };
 
 export type AreaValue = {
@@ -26,8 +25,10 @@ export type MapVisable = {
   value: string;
 };
 
+export type CustomFeature = { [x: string]: Feature };
+
 export type CustomArea = {
-  [val: string]: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
+  [val: string]: CustomFeature;
 };
 
 export type BoundaryData = {

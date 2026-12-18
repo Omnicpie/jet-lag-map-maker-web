@@ -1,16 +1,10 @@
 import { Layer, Source } from "@vis.gl/react-maplibre";
-import type {
-  FeatureCollection,
-  GeoJsonProperties,
-  LineString,
-  Polygon,
-} from "geojson";
 
 const AreaDisplay = ({
   data,
   fillColor = "#3388ff",
 }: {
-  data: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
+  data: GeoJSON.GeoJSON | string;
   fillColor?: string;
 }) => {
   return (

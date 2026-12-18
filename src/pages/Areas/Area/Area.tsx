@@ -7,12 +7,7 @@ import "./Area.css";
 import { isObject } from "@turf/helpers";
 import SourceInfo from "./SourceInfo/SourceInfo";
 import type { BoundaryType } from "../../../types/BoundaryType";
-import type {
-  FeatureCollection,
-  GeoJsonProperties,
-  LineString,
-  Polygon,
-} from "geojson";
+import type { FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
 
 type AreaProps = {
   name: string;
@@ -22,7 +17,7 @@ type AreaProps = {
   setVisible: (v: boolean) => void;
   isDrawing?: boolean;
   setDrawing: () => void;
-  data?: FeatureCollection<Polygon | LineString, GeoJsonProperties>;
+  data?: FeatureCollection<Geometry, GeoJsonProperties>;
   lod: number;
   setLod: (v: number) => void;
 };

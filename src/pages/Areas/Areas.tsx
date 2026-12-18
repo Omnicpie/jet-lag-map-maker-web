@@ -32,7 +32,14 @@ import type {
   LodValue,
   MapVisable,
 } from "../../types/Area";
-import type { Feature } from "geojson";
+import type {
+  Feature,
+  FeatureCollection,
+  GeoJsonProperties,
+  Geometry,
+  LineString,
+  Polygon,
+} from "geojson";
 import AreaContext from "../../contexts/AreaContext/AreaContext";
 import simplify from "simplify-geojson-visvalingam";
 import Overview from "../../components/Overview/Overview";
@@ -81,13 +88,13 @@ const Areas = () => {
       const v = Object.values(customAreas[mapVisible?.area] || {});
       if (v.length === 1 && v[0]?.type === "Feature")
         return {
-          data: v[0],
+          data: v[0] as Feature<Geometry, GeoJsonProperties>,
         };
       return {
         data: {
           type: "FeatureCollection",
           features: Object.values(customAreas[mapVisible?.area] || {}),
-        },
+        } as FeatureCollection<LineString | Polygon, GeoJsonProperties>,
       };
     }
 
@@ -99,7 +106,10 @@ const Areas = () => {
       if (lod)
         return {
           ...d,
-          data: simplify(d.data, { fraction: lod, mutate: false }),
+          data: simplify(d.data, {
+            fraction: lod,
+            mutate: false,
+          }) as GeoJSON.GeoJSON,
         };
       return d;
     }
@@ -146,15 +156,13 @@ const Areas = () => {
   };
 
   const onUpdate = useCallback(
-    // @ts-expect-error TODO: FIX
-    (e) => {
+    (e: { features: Feature[] }) => {
       if (!drawing) return;
       setCustomAreas((currAreas) => {
         const currFeatures = currAreas?.[drawing];
         const newFeatures = { ...currFeatures };
         for (const f of e.features) {
-          // @ts-expect-error TODO: FIX
-          newFeatures[f.id] = f;
+          newFeatures[f.id!] = f;
         }
         return { ...currAreas, [drawing]: newFeatures };
       });
@@ -163,15 +171,13 @@ const Areas = () => {
   );
 
   const onDelete = useCallback(
-    // @ts-expect-error TODO: FIX
-    (e) => {
+    (e: { features: Feature[] }) => {
       if (!drawing) return;
       setCustomAreas((currAreas) => {
         const currFeatures = currAreas?.[drawing];
         const newFeatures = { ...currFeatures };
         for (const f of e.features) {
-          // @ts-expect-error TODO: FIX
-          delete newFeatures[f.id];
+          delete newFeatures[f.id!];
         }
         return { ...currAreas, [drawing]: newFeatures };
       });
@@ -228,7 +234,7 @@ const Areas = () => {
               isDrawing={drawing === area}
               lod={lods[area]}
               setLod={(v) => setLod(area, v)}
-              data={customAreas[area] || boundaryData[areaValues[area]].data}
+              data={boundaryData[areaValues[area]]?.data}
               setDrawing={() => setDrawing(drawing === area ? null : area)}
             />
           ))}
@@ -267,14 +273,7 @@ const Areas = () => {
                 onDelete={onDelete}
               />
             ) : null}
-            {data ? (
-              <AreaDisplay
-                /* @ts-expect-error no types */
-                id={mapVisible.value}
-                data={data.data}
-                fillColor="#3388ff"
-              />
-            ) : null}
+            {data ? <AreaDisplay data={data.data} fillColor="#3388ff" /> : null}
           </Map>
         </div>
       </div>

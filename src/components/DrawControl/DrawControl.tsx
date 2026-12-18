@@ -8,14 +8,14 @@ type DrawControlProps = ConstructorParameters<typeof MapboxDraw>[0] & {
   position?: ControlPosition;
 
   features?: Feature[];
-  onCreate?: (evt: { features: object[] }) => void;
-  onUpdate?: (evt: { features: object[]; action: string }) => void;
-  onDelete?: (evt: { features: object[] }) => void;
+  onCreate?: (evt: { features: Feature[] }) => void;
+  onUpdate?: (evt: { features: Feature[]; action: string }) => void;
+  onDelete?: (evt: { features: Feature[] }) => void;
 };
 
 // see: https://github.com/visgl/react-map-gl/blob/master/examples/maplibre/draw-polygon/src/draw-control.ts
 export default function DrawControl(props: DrawControlProps) {
-  // @ts-expect-error TODO: FIX
+  // @ts-expect-error Broken due to library
   const draw = useControl<MapboxDraw>(
     () => new MapboxDraw(props),
     ({ map }) => {
