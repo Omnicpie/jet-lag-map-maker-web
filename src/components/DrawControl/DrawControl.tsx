@@ -8,30 +8,30 @@ type DrawControlProps = ConstructorParameters<typeof MapboxDraw>[0] & {
   position?: ControlPosition;
 
   features?: Feature[];
-  onCreate?: (evt: { features: object[] }) => void;
-  onUpdate?: (evt: { features: object[]; action: string }) => void;
-  onDelete?: (evt: { features: object[] }) => void;
+  onCreate?: (evt: { features: Feature[] }) => void;
+  onUpdate?: (evt: { features: Feature[]; action: string }) => void;
+  onDelete?: (evt: { features: Feature[] }) => void;
 };
 
 // see: https://github.com/visgl/react-map-gl/blob/master/examples/maplibre/draw-polygon/src/draw-control.ts
 export default function DrawControl(props: DrawControlProps) {
-  // @ts-expect-error TODO: FIX
+  // @ts-expect-error Broken due to library
   const draw = useControl<MapboxDraw>(
     () => new MapboxDraw(props),
     ({ map }) => {
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.on("draw.create", props.onCreate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.on("draw.update", props.onUpdate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.on("draw.delete", props.onDelete);
     },
     ({ map }) => {
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.off("draw.create", props.onCreate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.off("draw.update", props.onUpdate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.off("draw.delete", props.onDelete);
     },
     {
