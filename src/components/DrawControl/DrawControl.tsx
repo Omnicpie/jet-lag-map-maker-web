@@ -19,19 +19,19 @@ export default function DrawControl(props: DrawControlProps) {
   const draw = useControl<MapboxDraw>(
     () => new MapboxDraw(props),
     ({ map }) => {
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.on("draw.create", props.onCreate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.on("draw.update", props.onUpdate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.on("draw.delete", props.onDelete);
     },
     ({ map }) => {
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.off("draw.create", props.onCreate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.off("draw.update", props.onUpdate);
-      // @ts-expect-error TODO: FIX
+      // @ts-expect-error Library typings dont support this
       map.off("draw.delete", props.onDelete);
     },
     {
