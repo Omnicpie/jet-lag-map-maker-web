@@ -234,7 +234,7 @@ const Areas = () => {
               isDrawing={drawing === area}
               lod={lods[area]}
               setLod={(v) => setLod(area, v)}
-              data={boundaryData[areaValues[area]]?.data}
+              data={customAreas[area] || boundaryData[areaValues[area]]?.data}
               setDrawing={() => setDrawing(drawing === area ? null : area)}
             />
           ))}

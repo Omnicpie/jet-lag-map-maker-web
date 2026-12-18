@@ -14,10 +14,11 @@ import type {
   Geometry,
 } from "geojson";
 import "./SourceInfo.css";
+import type { CustomFeature } from "../../../../types/Area";
 
 type SourceInfoProps = {
   value: BoundaryType | "custom";
-  data?: FeatureCollection<Geometry, GeoJsonProperties>;
+  data?: CustomFeature | FeatureCollection<Geometry, GeoJsonProperties>;
   lod: number;
 };
 
@@ -25,15 +26,17 @@ const SourceInfo = ({ value, data, lod }: SourceInfoProps) => {
   const fileSize = useMemo(() => {
     if (!data || value === "custom") return 0;
 
+    const d = data as FeatureCollection<Geometry, GeoJsonProperties>;
+
     const area = {
       name: "temp",
       value,
       data: lod
-        ? (simplify(data as GeoJsonObject, {
+        ? (simplify(d as GeoJsonObject, {
             fraction: lod,
             mutate: false,
           }) as FeatureCollection<Geometry, GeoJsonProperties>)
-        : data,
+        : d,
     };
 
     const file = {

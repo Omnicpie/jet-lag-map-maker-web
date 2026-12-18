@@ -8,6 +8,7 @@ import { isObject } from "@turf/helpers";
 import SourceInfo from "./SourceInfo/SourceInfo";
 import type { BoundaryType } from "../../../types/BoundaryType";
 import type { FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
+import type { CustomFeature } from "../../../types/Area";
 
 type AreaProps = {
   name: string;
@@ -17,7 +18,7 @@ type AreaProps = {
   setVisible: (v: boolean) => void;
   isDrawing?: boolean;
   setDrawing: () => void;
-  data?: FeatureCollection<Geometry, GeoJsonProperties>;
+  data?: CustomFeature | FeatureCollection<Geometry, GeoJsonProperties>;
   lod: number;
   setLod: (v: number) => void;
 };
