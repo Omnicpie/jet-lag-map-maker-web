@@ -169,111 +169,113 @@ const StationForm = ({
           />
         </div>
         <div className="content">
-          <div></div>
-          <p className="instruction">Enter a station here</p>
-          <Input
-            value={stationInput}
-            onChange={handleStationChange}
-            onBlur={onBlur}
-            onFocus={onFocus}
-          />
-          {suggestions.length && suggestionsShown ? (
-            <div className="options">
-              {suggestions.map((suggestion) => (
-                <Button
-                  label={suggestion.found.name}
-                  onClick={(e) => selectOption(e, suggestion)}
-                />
-              ))}
-            </div>
-          ) : null}
-          <p className="instruction small">OR</p>
-          <p className="instruction">Select on the Map</p>
-          <Map
-            initialViewState={{
-              latitude: 55,
-              longitude: -4,
-              zoom: 5.5,
-            }}
-            onClick={(e: MapLayerMouseEvent) => setMapPoint(e.lngLat)}
-            maxPitch={0}
-            style={{ width: "100%", flex: 1 }}
-            mapStyle={
-              prefersDark
-                ? import.meta.env.VITE_MAP_URL_DARK
-                : import.meta.env.VITE_MAP_URL_LIGHT
-            }
-          >
-            <FullscreenControl position="top-right" />
-            <NavigationControl position="top-right" />
-            <ScaleControl />
-            {mapPoint ? (
-              <Marker latitude={mapPoint.lat} longitude={mapPoint.lng}>
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  size="xl"
-                  className=""
-                  color="red"
-                />
-              </Marker>
+          <div className="content-inner">
+            <div></div>
+            <p className="instruction">Enter a station here</p>
+            <Input
+              value={stationInput}
+              onChange={handleStationChange}
+              onBlur={onBlur}
+              onFocus={onFocus}
+            />
+            {suggestions.length && suggestionsShown ? (
+              <div className="options">
+                {suggestions.map((suggestion) => (
+                  <Button
+                    label={suggestion.found.name}
+                    onClick={(e) => selectOption(e, suggestion)}
+                  />
+                ))}
+              </div>
             ) : null}
-            {selected ? (
-              <Marker
-                latitude={selected.found.lat}
-                longitude={selected.found.lon}
-              >
+            <p className="instruction small">OR</p>
+            <p className="instruction">Select on the Map</p>
+            <Map
+              initialViewState={{
+                latitude: 55,
+                longitude: -4,
+                zoom: 5.5,
+              }}
+              onClick={(e: MapLayerMouseEvent) => setMapPoint(e.lngLat)}
+              maxPitch={0}
+              style={{ width: "100%", flex: 1 }}
+              mapStyle={
+                prefersDark
+                  ? import.meta.env.VITE_MAP_URL_DARK
+                  : import.meta.env.VITE_MAP_URL_LIGHT
+              }
+            >
+              <FullscreenControl position="top-right" />
+              <NavigationControl position="top-right" />
+              <ScaleControl />
+              {mapPoint ? (
+                <Marker latitude={mapPoint.lat} longitude={mapPoint.lng}>
+                  <FontAwesomeIcon
+                    icon={faLocationDot}
+                    size="xl"
+                    className=""
+                    color="red"
+                  />
+                </Marker>
+              ) : null}
+              {selected ? (
+                <Marker
+                  latitude={selected.found.lat}
+                  longitude={selected.found.lon}
+                >
+                  <FontAwesomeIcon
+                    icon={faLocationDot}
+                    size="xl"
+                    className=""
+                    color="purple"
+                  />
+                </Marker>
+              ) : null}
+              {current ? (
+                <Marker
+                  latitude={current.found.lat}
+                  longitude={current.found.lon}
+                >
+                  <FontAwesomeIcon
+                    icon={faLocationDot}
+                    size="xl"
+                    className=""
+                    color="orange"
+                  />
+                </Marker>
+              ) : null}
+            </Map>
+            <div className="infobox">
+              <span>
                 <FontAwesomeIcon
                   icon={faLocationDot}
                   size="xl"
                   className=""
                   color="purple"
                 />
-              </Marker>
-            ) : null}
-            {current ? (
-              <Marker
-                latitude={current.found.lat}
-                longitude={current.found.lon}
-              >
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  size="xl"
-                  className=""
-                  color="orange"
-                />
-              </Marker>
-            ) : null}
-          </Map>
-          <div className="infobox">
-            <span>
-              <FontAwesomeIcon
-                icon={faLocationDot}
-                size="xl"
-                className=""
-                color="purple"
-              />
-              Suggested/Input Location
-            </span>
-            <span>
-              <FontAwesomeIcon
-                icon={faLocationDot}
-                size="xl"
-                className=""
-                color="red"
-              />
-              Manually Selected Location
-            </span>
-            {current ? (
+                Suggested/Input Location
+              </span>
               <span>
                 <FontAwesomeIcon
                   icon={faLocationDot}
                   size="xl"
                   className=""
-                  color="orange"
+                  color="red"
                 />
-                Current Location
+                Manually Selected Location
               </span>
-            ) : null}
+              {current ? (
+                <span>
+                  <FontAwesomeIcon
+                    icon={faLocationDot}
+                    size="xl"
+                    className=""
+                    color="orange"
+                  />
+                  Current Location
+                </span>
+              ) : null}
+            </div>
           </div>
           <div className="button-group">
             <Button
