@@ -7,13 +7,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTable, faMap } from "@fortawesome/free-solid-svg-icons";
 import { AREAS } from "../../utils/constants/constants";
 import Area from "./Area/Area";
-import countries from "../../data/countries.geojson?raw";
-import counties from "../../data/counties.geojson?raw";
-import districts from "../../data/districts.geojson?raw";
-import postcodes from "../../data/postcodes.geojson?raw";
-import cerecounties from "../../data/ceremonial-counties.geojson?raw";
-import hiscounties from "../../data/historic-counties.geojson?raw";
-import wards from "../../data/wards.geojson?raw";
 import AreaDisplay from "../../components/AreaDisplay/AreaDisplay";
 import DrawControl from "../../components/DrawControl/DrawControl";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
@@ -43,22 +36,30 @@ import type {
 import AreaContext from "../../contexts/AreaContext/AreaContext";
 import simplify from "simplify-geojson-visvalingam";
 import Overview from "../../components/Overview/Overview";
-import { stringToGeojson } from "../../utils/parse/parse.utils";
+import Local from "../../api/local/Local";
 
 const boundaryData: BoundaryData = {
-  country: {
-    data: stringToGeojson(countries),
+  countries: {
     prop: "CTRY25CD",
   },
-  county_unitary_districts: {
-    data: stringToGeojson(counties),
+  counties: {
     prop: "CTYUA25CD",
   },
-  ceremonial_counties: { data: stringToGeojson(cerecounties), prop: "county" },
-  historic_counties: { data: stringToGeojson(hiscounties), prop: "" },
-  borough: { data: stringToGeojson(districts), prop: "LAD26CD" },
-  postcode: { data: stringToGeojson(postcodes), prop: "code" },
-  ward: { data: stringToGeojson(wards), prop: "WD26CD" },
+  ceremonial_counties: {
+    prop: "county",
+  },
+  historic_counties: {
+    prop: "",
+  },
+  districts: {
+    prop: "LAD26CD",
+  },
+  postcodes: {
+    prop: "code",
+  },
+  wards: {
+    prop: "WD26CD",
+  },
 };
 
 const Areas = () => {
@@ -78,7 +79,7 @@ const Areas = () => {
   });
   const [customAreas, setCustomAreas] = useState<CustomArea>({});
   const [drawing, setDrawing] = useState<string | null>(null);
-  const { setAreas } = useContext(AreaContext);
+  const { setAreas, dataCache, setDataCache } = useContext(AreaContext);
 
   // TODO: Clean this up
   const data = useMemo(() => {
@@ -100,20 +101,21 @@ const Areas = () => {
 
     if (boundaryType) {
       const d = boundaryData[boundaryType];
+      const data = dataCache[boundaryType];
 
       const lod = lods[mapVisible?.area];
 
       if (lod)
         return {
           ...d,
-          data: simplify(d.data, {
+          data: simplify(data, {
             fraction: lod,
             mutate: false,
           }) as GeoJSON.GeoJSON,
         };
-      return d;
+      return { ...d, data };
     }
-  }, [customAreas, mapVisible, lods]);
+  }, [customAreas, mapVisible, lods, dataCache]);
 
   const progressPhase = () => {
     const toArea: AreaType[] = Object.entries(areaValues).map((area) => {
@@ -131,11 +133,11 @@ const Areas = () => {
                 features: Object.values(customAreas?.[key] || {}),
               }
             : lod
-              ? simplify(boundaryData[value].data, {
+              ? simplify(dataCache[value], {
                   fraction: lod,
                   mutate: false,
                 })
-              : boundaryData[value].data,
+              : dataCache[value],
       } as AreaType;
     });
 
@@ -143,7 +145,16 @@ const Areas = () => {
     navigate("/complete");
   };
 
+  const loadData = async (value: string) => {
+    const data = await Local.geojson(value);
+    setDataCache((curr) => ({ ...curr, [value]: data }));
+  };
+
   const updateValue = (a: string, x: string) => {
+    if (!dataCache[x]) {
+      void loadData(x);
+    }
+
     if (mapVisible?.area === a) {
       setMapVisible({ area: a, value: x });
     }
@@ -234,7 +245,7 @@ const Areas = () => {
               isDrawing={drawing === area}
               lod={lods[area]}
               setLod={(v) => setLod(area, v)}
-              data={customAreas[area] || boundaryData[areaValues[area]]?.data}
+              data={customAreas[area] || dataCache[areaValues[area]]}
               setDrawing={() => setDrawing(drawing === area ? null : area)}
             />
           ))}
