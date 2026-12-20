@@ -31,9 +31,13 @@ export type CustomArea = {
   [val: string]: CustomFeature;
 };
 
+export type DataCache = {
+  [val: string]: FeatureCollection<Geometry, GeoJsonProperties>;
+};
+
 export type BoundaryData = {
   [val: string]: {
-    data: FeatureCollection<Geometry, GeoJsonProperties>;
+    // data: FeatureCollection<Geometry, GeoJsonProperties>;
     prop: string;
   };
 };

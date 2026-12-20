@@ -11,12 +11,13 @@ import Unknown from "../pages/Unknown/Unknown";
 import { lazy } from "react";
 import Loading from "../components/Loading/Loading";
 import AreaContext from "../contexts/AreaContext/AreaContext";
-import type { Area as AreaType } from "../types/Area";
+import type { Area as AreaType, DataCache } from "../types/Area";
 const Areas = lazy(() => import("../pages/Areas/Areas"));
 
 const App = () => {
   const [roverLink, setRoverLink] = useState("");
   const [areas, setAreas] = useState<AreaType[]>([]);
+  const [dataCache, setDataCache] = useState<DataCache>({});
   const { setSettings } = useSettings();
 
   useEffect(() => {
@@ -32,7 +33,7 @@ const App = () => {
   }, [setSettings]);
 
   return (
-    <AreaContext value={{ areas, setAreas }}>
+    <AreaContext value={{ areas, setAreas, dataCache, setDataCache }}>
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>

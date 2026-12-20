@@ -25,10 +25,10 @@ type AreaProps = {
 
 const options = [
   { label: "Custom", value: "custom" },
-  { label: "Countries", value: "country" },
+  { label: "Countries", value: "countries" },
   {
     label: "Counties and Unitary Districts",
-    value: "county_unitary_districts",
+    value: "counties",
   },
   {
     label: "Ceremonial Counties",
@@ -38,9 +38,9 @@ const options = [
     label: "Historic Counties",
     value: "historic_counties",
   },
-  { label: "Boroughs", value: "borough" },
-  { label: "Postcodes", value: "postcode" },
-  { label: "Wards", value: "ward" },
+  { label: "Boroughs", value: "districs" },
+  { label: "Postcodes", value: "postcodes" },
+  { label: "Wards", value: "wards" },
 ];
 const coastlineOptions = [{ label: "Custom", value: "custom" }];
 
