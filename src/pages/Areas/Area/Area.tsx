@@ -38,7 +38,7 @@ const options = [
     label: "Historic Counties",
     value: "historic_counties",
   },
-  { label: "Boroughs", value: "districs" },
+  { label: "Boroughs", value: "districts" },
   { label: "Postcodes", value: "postcodes" },
   { label: "Wards", value: "wards" },
 ];
@@ -62,6 +62,11 @@ const Area = ({
     return Object.keys(data).length;
   }, [data]);
 
+  const displayValue = (v: string) => {
+    const match = options.find((option) => option.value === v);
+    return match?.label || "unknown";
+  };
+
   return (
     <div className="area">
       <div className="top">
@@ -79,7 +84,7 @@ const Area = ({
           value={value}
           options={name === "coastline" ? coastlineOptions : options}
           onChange={(e) => setValue(e.value)}
-          getDispayValue={humanize}
+          getDispayValue={displayValue}
         />
         <div className="toggle-container">
           <p>Show on map</p>
