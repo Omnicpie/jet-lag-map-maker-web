@@ -1,9 +1,11 @@
 .settings {
   display: flex;
   flex-direction: column;
-  margin: 0px 32px;
+  padding: 0px 32px;
   padding-top: 16px;
   gap: 24px;
+  overflow-y: auto;
+  height: calc(100% - 72px);
 
   h2 {
     text-align: left;
@@ -16,6 +18,11 @@
   .input,
   .custom-select {
     margin: 0 16px;
+  }
+
+  .lookup-list {
+    text-align: left;
+    margin-top: 0;
   }
 }
 
