@@ -72,6 +72,22 @@ const Settings = () => {
           placeholder="Google Api Key"
         />
       ) : null}
+
+      <div className="input-wrapper">
+        <label> Lookup Information</label>
+        <ul className="lookup-list">
+          <li>
+            <b>NPM</b> - Only looks up train stations
+          </li>
+          <li>
+            <b>Google</b> - Requires an API key to use
+          </li>
+          <li>
+            <b>Nominatim</b> - Rate limited to 1 request per second, so will be
+            slow with a large number of items to look up
+          </li>
+        </ul>
+      </div>
     </div>
   );
 };
