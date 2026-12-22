@@ -2,15 +2,11 @@
 
 A React Web application, bootstrapped using vite, for the creation of maps for Jet Lag: The Game Hide And Seek.
 
-> [!WARNING]
-> This is a Work in Progress, and is currently not recommended for use.
-> When V1.0 is released, that will mark the point where this becomes a beta, and can be used.
-
 ## Versions
 
-- Node: 23.0.0
-- pnpm: 10.33.0
-- vite: 8.0.0
+- Node: 26
+- pnpm: 12.21.0
+- vite: 8.0.4
 
 ## Running the application
 
@@ -23,7 +19,7 @@ The web app will then be running on `localhost:5173`
 
 ## Data sources
 
-All data in `src/data` is sourced from open source locations, which have then been converted into the format needed by this program, each source is listed below:
+All data in `public` is sourced from open source locations, which have then been converted into the format needed by this program, each source is listed below:
 
 | filename            | source                                                                                                                                                        |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,4 +33,10 @@ All data in `src/data` is sourced from open source locations, which have then be
 
 ## Contributing
 
-Contributions are not currently accepted until v1 is released, but you are free to fork this repo at any point any make any changes.
+Contributions are welcomed. Please create a fork of the repository to perform your change, and create a PR against the repo to add your chagne to the `main` branch.
+
+### AI Usage
+
+AI should not be used when making changes. All PRs should specify whether AI was used to create the change, and if so, how it was used.
+
+PRs that do not include a point about AI usage will be closed.
